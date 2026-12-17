@@ -11,6 +11,7 @@
 | `novelai` | `novelai-imagegen`、`novelai-variations`、`novelai-strip-sequence`、`novelai-gravure-book` |
 | `novelai-gameassets` | NovelAIでゲームアセットを作る補助パッケージ。脱衣ゲーム（野球拳・脱衣麻雀・クイズ）の立ち絵・途中段階・カットイン・一枚絵を作る `novelai-strip-game`（`novelai` パッケージに依存） |
 | `novelai-metadata` | 既存のNovelAI PNG画像から生成メタデータをJSONへ抽出する `novelai-metadata` |
+| `static-adv-viewer` | ビルド不要・`file://` 対応の静的HTML/CSS/JSで汎用ADV画面・ビューアを構築する `static-adv-viewer` |
 | `tetris` | `tetris-spec-interviewer` |
 
 各スキルの参照資料・スクリプト・サンプルは、スキルと一緒に配布されます。
@@ -24,6 +25,7 @@ apm install walnutsv6/1011conai-apm-project/tetris --target codex
 apm install walnutsv6/1011conai-apm-project/game-audio --target codex
 apm install walnutsv6/1011conai-apm-project/novelai-metadata --target codex
 apm install walnutsv6/1011conai-apm-project/audio-generation/stable-audio-api --target codex
+apm install walnutsv6/1011conai-apm-project/static-adv-viewer --target codex
 ```
 
 カテゴリ内の1スキルだけが必要なら `--skill` で選べます。

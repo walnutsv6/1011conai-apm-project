@@ -1,0 +1,4 @@
+name: 1011conai-static-adv-viewer
+version: 0.1.0
+description: Build standalone static HTML/CSS/JS adventure (ADV) screens and scene viewers without build tools.
+includes: auto

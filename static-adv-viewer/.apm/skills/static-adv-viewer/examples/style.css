@@ -1,0 +1,278 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  user-select: none;
+}
+
+body {
+  background: #12141a;
+  color: #e8ecf2;
+  font-family: "Meiryo", "Yu Gothic", sans-serif;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-height: 100vh;
+  overflow: hidden;
+}
+
+#toolbar {
+  width: 100%;
+  background: #1c202a;
+  border-bottom: 1px solid #2e3444;
+  padding: 8px 14px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  z-index: 100;
+  font-size: 13px;
+}
+
+#toolbar button,
+#toolbar select {
+  background: #2b3242;
+  color: #f0f4f8;
+  border: 1px solid #434d66;
+  border-radius: 5px;
+  padding: 5px 10px;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+#toolbar button:hover,
+#toolbar select:hover {
+  background: #3a445a;
+}
+
+#toolbar button.active {
+  background: #2f6ea8;
+  border-color: #5ca2e6;
+}
+
+#toolbar .sep {
+  width: 1px;
+  height: 20px;
+  background: #3a4254;
+  margin: 0 2px;
+}
+
+#voice-volume {
+  width: 74px;
+  accent-color: #5ca2e6;
+  cursor: pointer;
+}
+
+#status-text {
+  margin-left: auto;
+  color: #9fb0cc;
+  font-size: 12px;
+}
+
+#viewport-wrap {
+  flex: 1;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px;
+  overflow: hidden;
+}
+
+#stage-container {
+  position: relative;
+  width: 1280px;
+  height: 720px;
+  background: #000;
+  overflow: hidden;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.7);
+  transform-origin: center center;
+  cursor: pointer;
+}
+
+#game-canvas {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 1280px;
+  height: 720px;
+  display: block;
+}
+
+/* Message Window */
+#msg-window {
+  position: absolute;
+  left: 16px;
+  bottom: 12px;
+  width: 1248px;
+  min-height: 176px;
+  background: linear-gradient(180deg, rgba(16, 36, 64, 0.84) 0%, rgba(10, 24, 44, 0.90) 100%);
+  border: 2px solid rgba(220, 236, 255, 0.88);
+  border-radius: 8px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.5);
+  padding: 18px 28px;
+  display: none;
+  pointer-events: none;
+  z-index: 20;
+}
+
+#msg-window.visible {
+  display: block;
+}
+
+#msg-speaker {
+  color: #9ed0ff;
+  font-size: 22px;
+  font-weight: bold;
+  margin-bottom: 6px;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.85);
+}
+
+#msg-speaker:empty {
+  display: none;
+}
+
+#msg-text {
+  color: #ffffff;
+  font-size: 30px;
+  line-height: 1.48;
+  font-weight: 500;
+  text-shadow:
+    -2px -2px 0 rgba(0, 0, 0, 0.85),
+     2px -2px 0 rgba(0, 0, 0, 0.85),
+    -2px  2px 0 rgba(0, 0, 0, 0.85),
+     2px  2px 0 rgba(0, 0, 0, 0.85),
+     0px  2px 4px rgba(0, 0, 0, 0.7);
+  white-space: pre-wrap;
+}
+
+#msg-next-arrow {
+  position: absolute;
+  right: 20px;
+  bottom: 12px;
+  color: #fff;
+  font-size: 18px;
+  opacity: 0.9;
+  animation: bounceArrow 0.8s infinite ease-in-out;
+}
+
+@keyframes bounceArrow {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(5px); }
+}
+
+/* Transition badge */
+#trans-badge {
+  position: absolute;
+  top: 14px;
+  right: 18px;
+  background: rgba(0, 0, 0, 0.65);
+  color: #fff;
+  padding: 5px 12px;
+  border-radius: 20px;
+  font-size: 14px;
+  display: none;
+  z-index: 30;
+  pointer-events: none;
+}
+
+#trans-badge.visible {
+  display: block;
+}
+
+/* Floating CG Viewer Button */
+#btn-open-cg-float {
+  position: absolute;
+  top: 14px;
+  right: 18px;
+  background: linear-gradient(135deg, #3b82f6, #2563eb);
+  color: #fff;
+  border: 2px solid rgba(255, 255, 255, 0.85);
+  border-radius: 24px;
+  padding: 8px 18px;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.45);
+  display: none;
+  z-index: 28;
+}
+
+#btn-open-cg-float.visible {
+  display: block;
+}
+
+#btn-open-cg-float:hover {
+  filter: brightness(1.12);
+  transform: scale(1.03);
+}
+
+/* Large Image / CG Free-Scroll Viewer Overlay */
+#image-viewer {
+  position: absolute;
+  inset: 0;
+  display: none;
+  z-index: 40;
+  cursor: grab;
+}
+
+#image-viewer.visible {
+  display: block;
+}
+
+#image-viewer.dragging {
+  cursor: grabbing;
+}
+
+#image-viewer-bar {
+  position: absolute;
+  top: 12px;
+  right: 14px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(18, 22, 32, 0.78);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 8px;
+  padding: 6px 10px;
+  z-index: 45;
+  cursor: default;
+}
+
+#image-viewer-bar button {
+  background: #2f384d;
+  color: #fff;
+  border: 1px solid #53607e;
+  border-radius: 5px;
+  padding: 5px 10px;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+#image-viewer-bar button:hover {
+  background: #42506d;
+}
+
+#image-viewer-bar button.primary {
+  background: #2f6ea8;
+  border-color: #6ab0f3;
+}
+
+#image-viewer-bar button.close-btn {
+  background: #a8324a;
+  border-color: #e86b84;
+}
+
+#image-viewer-hint {
+  position: absolute;
+  bottom: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(15, 18, 26, 0.72);
+  color: #dce4f0;
+  padding: 5px 14px;
+  border-radius: 16px;
+  font-size: 13px;
+  pointer-events: none;
+  z-index: 45;
+}
