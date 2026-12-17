@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ADV Scene Viewer</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="toolbar">
+    <select id="sel-scene" title="シーン選択"></select>
+    <select id="sel-chapter" title="チャプター選択"></select>
+    <div class="sep"></div>
+    <button id="btn-prev" title="前のセリフ (←)">◀ 戻る</button>
+    <button id="btn-next" title="次のセリフ (→ / Enter / クリック)">▶ 次へ</button>
+    <button id="btn-skip-trans" title="演出スキップ">⏩ 演出スキップ</button>
+    <button id="btn-open-cg" title="大判画像ビューアを開く" style="display:none;">🔍 画像拡大</button>
+    <button id="btn-toggle-msg" title="メッセージ枠の表示切替 (右クリック / H)">枠表示切替</button>
+    <div class="sep"></div>
+    <button id="btn-voice-toggle" class="active" title="ボイス ON/OFF (M)">🔊 ボイス ON</button>
+    <input id="voice-volume" type="range" min="0" max="100" value="90" title="ボイス音量">
+    <button id="btn-voice-replay" title="現在のセリフのボイスを再生 (R)">🔁 再生</button>
+    <span id="status-text">準備中...</span>
+  </div>
+
+  <div id="viewport-wrap">
+    <div id="stage-container">
+      <canvas id="game-canvas" width="1280" height="720"></canvas>
+
+      <div id="msg-window">
+        <div id="msg-speaker"></div>
+        <div id="msg-text"></div>
+        <div id="msg-next-arrow">▼</div>
+      </div>
+
+      <div id="trans-badge"></div>
+      <button id="btn-open-cg-float">🔍 画像を大きく見る</button>
+
+      <div id="image-viewer">
+        <div id="image-viewer-bar">
+          <button id="iv-fit">全体表示</button>
+          <button id="iv-100" class="primary">等倍 (100%)</button>
+          <button id="iv-150">拡大 (150%)</button>
+          <button id="iv-close" class="close-btn">✕ 閉じる</button>
+        </div>
+        <div id="image-viewer-hint">ホイール / ドラッグ / 矢印キーで移動 ｜ Ctrl+ホイールで拡縮 ｜ Esc / 右クリックで戻る</div>
+      </div>
+    </div>
+  </div>
+
+  <script src="data/manifest.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
