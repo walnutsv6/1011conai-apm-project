@@ -4,7 +4,7 @@
 
 | パッケージ | 内容 |
 | --- | --- |
-| `audio-generation/elevenlabs-api` | ElevenLabs APIでゲーム用BGM・効果音を生成する `elevenlabs-audio` |
+| `audio-generation/elevenlabs-mcp` | ElevenLabs公式のMCPサーバー経由でゲーム用BGM・効果音を生成する `elevenlabs-audio` |
 | `audio-generation/stable-audio-api` | Stable Audio 3.0 APIでゲーム用BGM・効果音を生成する `stable-audio-generation` |
 | `development` | 共通の開発方針、実装レビュー担当、`issue-implementation` |
 | `game-audio` | `gb-audio-to-pyxres`、`pyxel-bgm-player` |
@@ -47,7 +47,10 @@ apm install walnutsv6/1011conai-apm-project/novelai-gameassets --target claude
 
 `novelai-metadata` は画像生成用の `novelai` パッケージとは独立しています。抽出スクリプトの実行には Python 3 と Pillow が必要です。PNGのalphaチャネルに埋め込まれたメタデータを優先し、見つからない場合はNovelAI由来のPNGテキストを読み取ります。
 
-`audio-generation` 配下の各パッケージは生成APIごとに独立しています。どちらもPython標準ライブラリのみで動作し、実際の生成にはそれぞれ `ELEVENLABS_API_KEY` / `STABILITY_API_KEY` 環境変数が必要です（OGG/WAV変換や音量確認にはFFmpegを使います）。生成は有料のため、スキルは必ずdry-runで見積もりを提示し、ユーザーの承認後にのみAPIを呼び出します。
+`audio-generation` 配下の各パッケージは生成サービスごとに独立しています。同梱スクリプトはPython標準ライブラリのみで動作し、OGG/WAV変換や音量確認にはFFmpegを使います。生成は有料のため、どちらのスキルも必ず見積もりを提示し、ユーザーの承認後にのみ生成します。
+
+- `elevenlabs-mcp`: ElevenLabs公式のホスト版MCPサーバー（`https://api.elevenlabs.io/v1/mcp`）を使います。APMでの導入時にMCPサーバーも登録されるので、初回にOAuthでサインインしてください（Claude Codeは `/mcp`、Codexは `codex mcp login elevenlabs`）。APIキーは不要です。
+- `stable-audio-api`: Stability AIのAPIを直接呼び出します。`STABILITY_API_KEY` 環境変数が必要です。
 
 `image-generation/openai-compatible-api` は、OpenAI（gpt-image系）やLocalAIなど、`/v1/images/generations` と `/v1/images/edits` を持つOpenAI互換サーバーで使えます。APIキーは環境変数からのみ読み込みます（既定は `OPENAI_API_KEY`。`--api-key-env` で別の変数名を指定できます）。スキル内のファイルや `.env` には保存しません。接続先URLとモデルは、プロジェクト直下の `imagegen.config.json` に書きます（スキル同梱の `examples/imagegen.config.example.json` をコピーして使います）。このファイルにAPIキーは書かず、キーを入れた環境変数の名前を `api_key_env` に指定します。キーらしき項目を含む設定ファイルはエラーになります。優先順位は、コマンドライン > 設定ファイル > 環境変数（`OPENAI_BASE_URL` / `IMAGEGEN_MODEL`）> 既定値です。生成スクリプトはPython標準ライブラリのみで動作します。常にdry-runで内容を提示し、ユーザーの承認後に `--execute` を付けたときだけAPIを呼び出します。背景透過・ドット絵化・スプライトシートの作成と分割は、Pillowを使うローカル処理です（`uv run` で依存関係を自動導入します）。
 

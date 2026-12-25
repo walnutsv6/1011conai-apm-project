@@ -1,0 +1,10 @@
+name: 1011conai-elevenlabs-mcp
+version: 0.2.0
+description: Game BGM and sound effect generation skill using the official ElevenLabs hosted MCP server.
+includes: auto
+dependencies:
+  mcp:
+    - name: elevenlabs
+      registry: false
+      transport: http
+      url: https://api.elevenlabs.io/v1/mcp
